@@ -1,0 +1,11 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: receiver-strict
+  namespace: demo-mesh
+spec:
+  selector:
+    matchLabels:
+      app: receiver
+  mtls:
+    mode: STRICT

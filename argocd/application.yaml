@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wg-istio-mtls-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ION606/encrypted-k8-msgs
+    targetRevision: HEAD
+    path: manifests
+    kustomize: {}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-mesh
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

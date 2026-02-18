@@ -1,0 +1,13 @@
+# cilium demo values:
+# - ipam.mode=kubernetes is recommended (https://docs.cilium.io/en/latest/installation/kind/)
+# - encryption.enabled + encryption.type=wireguard shows transparent pod-to-pod encryption
+
+image:
+  pullPolicy: IfNotPresent
+
+ipam:
+  mode: kubernetes
+
+encryption:
+  enabled: true
+  type: wireguard

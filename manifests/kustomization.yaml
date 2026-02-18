@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - demo-mesh/namespace.yaml
+  - demo-mesh/receiver.yaml
+  - demo-mesh/sender-ui.yaml
+  - demo-mesh/mtls-strict.yaml
+  - demo-mesh/destination-rule-receiver.yaml
+  - demo-sniffer/namespace.yaml
+  - demo-sniffer/sniffer.yaml

@@ -1,0 +1,20 @@
+# 0) create kind cluster + label nodes to force cross-node traffic
+./scripts/01-create-kind-cluster.sh
+
+# 1) install cilium with wireguard enabled
+./scripts/02-install-cilium-wireguard.sh
+
+# 2) install istio (sidecar mode)
+./scripts/03-install-istio.sh
+
+# 3) build + load the 3 demo images into kind
+./scripts/04-build-images.sh
+
+# 4) deploy workloads (receiver, sender-ui, sniffer) + istio policies
+./scripts/05-deploy-demo.sh
+
+# 5) verify
+./scripts/06-verify.sh
+
+# 6) open the ui locally
+./scripts/07-port-forward-ui.sh

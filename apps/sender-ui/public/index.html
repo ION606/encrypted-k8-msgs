@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>wg (cilium) + istio mTLS demo</title>
+	<link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+	<header>
+		<h1>wireguard (cilium) + istio mTLS demo</h1>
+		<p>
+			this ui sends a message from <strong>sender</strong> → <strong>receiver</strong>, then asks a
+			<strong>sniffer</strong> pod to capture packets on the node network.
+		</p>
+	</header>
+
+	<main>
+		<section class="card">
+			<div class="row">
+				<label for="message">message</label>
+				<input id="message" name="message" value="hello from the mesh" />
+			</div>
+
+			<div class="buttons">
+				<button id="send">send message</button>
+				<button id="sendSniffUnderlay">send + sniff underlay (eth0 / udp 51871)</button>
+				<button id="sendSniffWg">send + sniff overlay (cilium_wg0 / tcp 8080)</button>
+				<button id="refresh">refresh receiver inbox</button>
+			</div>
+
+			<div class="display">
+				<span class="displayLabel">display</span>
+				<label class="toggle">
+					<input id="prettyJson" type="checkbox" checked />
+					pretty json
+				</label>
+				<label class="toggle">
+					<input id="includeCaptureInJson" type="checkbox" />
+					include tcpdump output in json
+				</label>
+			</div>
+
+			<p class="hint">
+				tips:
+				<br />
+				• the <em>underlay</em> capture shows wireguard packets on udp 51871.
+				<br />
+				• the <em>overlay</em> capture happens after wireguard decrypt (on cilium_wg0), but should still
+				be unreadable because istio enforces mTLS.
+			</p>
+		</section>
+
+		<section class="grid">
+			<div class="card">
+				<h2>sender / receiver</h2>
+				<div class="subheader" id="config"></div>
+
+				<h3>last request</h3>
+				<pre id="result" class="json">(none)</pre>
+
+				<h3>receiver inbox</h3>
+				<pre id="inbox" class="json">(none)</pre>
+			</div>
+
+			<div class="card">
+				<h2>sniffer</h2>
+				<div class="subheader" id="sniffMeta"></div>
+
+				<h3>packet capture output</h3>
+				<pre id="sniffOutput" class="log">(none)</pre>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<p>
+			note: this uses a privileged hostNetwork pod for tcpdump. do not use this pattern in production.
+		</p>
+	</footer>
+
+	<script type="module" src="/app.js"></script>
+</body>
+
+</html>
