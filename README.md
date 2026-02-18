@@ -9,7 +9,8 @@ Demo environment showing Kubernetes traffic protection at two layers:
 
 This repo creates a local `kind` cluster, deploys a `sender-ui` and `receiver` app in a mesh, and runs a privileged `sniffer` pod to capture packets for inspection!
 
-> [!WARNING] The sniffer is intentionally privileged for demo purposes. DO NOT RUN THIS IN PROD PLEASE
+> [!CAUTION]
+> The sniffer is intentionally privileged for demo purposes. DO NOT RUN THIS IN PROD PLEASE
 
 ## What this demonstrates
 
@@ -59,7 +60,7 @@ bash ./runall.sh
 > [!NOTE]
 > `runall.sh` ends with port-forward (`scripts/07-port-forward-ui.sh`), which keeps the terminal session occupied
 
-If you ran script 7 (the port foreward) you can open <http://localhost:8080> to see the demo app!
+If you ran the seventh script (the port foreward one), you can open <http://localhost:8080> to see the demo app!
 
 ## UI workflow
 
@@ -114,7 +115,8 @@ Argo CD app definitions are provided under `argocd/`:
 - `argocd/apps/demo-app.yaml`
 - `argocd/application.yaml`
 
-These app specs currently reference `https://github.com/ION606/encrypted-k8-msgs`. If you run from a fork, update `repoURL` and `targetRevision` :)
+> [!IMPORTANT]
+> These app specs currently reference `https://github.com/ION606/encrypted-k8-msgs`. If you run from a fork, update `repoURL` and `targetRevision` :)
 
 ## Cleanup
 
