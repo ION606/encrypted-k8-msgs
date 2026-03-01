@@ -2,6 +2,9 @@
 
 ## (with ui + sniffer because :3)
 
+> [!NOTE]
+> As this is a purposefully insecure system, I have archived it.
+
 Demo environment showing Kubernetes traffic protection at two layers:
 
 - Underlay encryption with Cilium WireGuard
